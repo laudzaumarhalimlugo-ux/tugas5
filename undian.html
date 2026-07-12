@@ -1,0 +1,349 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Undian</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* background: linear-gradient(135deg, #CD6155, #E59866, #F7DC6F, #7DCEA0, #85C1E9, #BB8FCE); */
+        }
+        .non {
+    position: fixed;
+    inset: 0; 
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    will-change: background;
+    background: linear-gradient(135deg, #C8102E, #FFFFFF, #1D428A);
+    
+    
+    z-index: -2; 
+}
+.divider, .finder, .jel, .joer {
+    /* ... kode lama tetap ada ... */
+    will-change: transform, opacity;
+}
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            width: 320px;
+            margin : 10%;}
+
+        h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        #joke {
+            font-size: 22px;
+            font-weight: bold;
+            color: #00eaff;
+            margin: 30px 0;
+            min-height: 50px;
+            
+        }
+
+        #button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            background: linear-gradient(45deg, #ff512f, #dd2476);
+            color: white;
+            
+        }
+
+        #button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(255, 81, 47, 0.6);
+        }
+
+        #button:active {
+            transform: scale(0.95);
+        }
+        .list-group li {
+    color: yellow;
+    font-size: 18px;
+    font-weight: bold;
+}
+.divider {
+    display: flex;
+    
+      gap: 100px;
+     animation-name: noord ;
+    animation-duration: 21s;
+    animation-iteration-count: infinite;
+    position: fixed;
+    top: 0;
+    margin-left:45%;
+    width: 98%;
+
+}
+.divider-ball {
+    margin-top: 0%;
+    width: 20px;        
+    height: 20px;
+    border-radius: 50%;
+    
+    background: radial-gradient(circle, 
+        rgba(161,253,255,0.9) 20%, 
+        rgba(161,253,255,0.4) 50%, 
+        rgba(161,253,255,0.1) 70%, 
+        rgba(161,253,255,0) 100%
+        
+    );
+   }
+.finder {
+    display: flex;
+    
+      gap: 100px;
+     animation-name: noord ;
+    animation-duration: 10s;
+    animation-iteration-count: infinite;
+    position: fixed;
+    top: 0;
+    margin-left: 400px;
+    width: 98%;
+
+}
+.jel {
+    display: flex;
+    
+      gap: 100px;
+     animation-name: noord ;
+    animation-duration: 7s;
+    animation-iteration-count: infinite;
+    position: fixed;
+    top: 0;
+    margin-left: 150%;
+    width: 98%;
+
+}
+#jom {
+    width: 1000px;
+    height: 1000px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    /* Gunakan translate3d untuk memaksa GPU yang bekerja */
+    transform: translate3d(-50%, -50%, 0); 
+    object-fit: contain;
+    opacity: 0.4;
+    z-index: -1;
+    
+}
+.divider, .finder, .jel, .joer {
+    /* ... kode lama tetap ada ... */
+    will-change: transform, opacity;
+}@keyframes noord {
+    0% {
+        transform: translateY(0vh); 
+        opacity: 0;
+    }
+    49% {
+            opacity: 0.3;
+        }
+    50% {
+        
+        opacity: 0.6;
+    }
+    51% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(100vh); 
+        opacity: 0;
+    }
+}
+.joer {
+    display: flex;
+    
+      gap: 100px;
+     animation-name: noord ;
+    animation-duration: 30s;
+    animation-iteration-count: infinite;
+    position: fixed;
+    top: 0;
+    margin-left: 127%;
+    width: 98%;
+
+}   </style>
+</head>
+
+<body id = "bodi" class = "body">
+    <div class="divider">
+    <div class="divider-ball"></div>
+    </div>
+    <div class = "finder">
+        <div class="divider-ball"></div>
+    </div>
+    <div class = "jel">
+        <div class="divider-ball"></div>
+    </div>
+       <div class = "joer">
+        <div class="divider-ball"></div>
+    </div>
+    
+    <div class="card">
+    <h2> Undian Tim NBA</h2>  
+    <img id="gambar" style="width:150px; height:150px; object-fit:contain;"> 
+    <h4 id="joke"></h4>
+    <button id="button" onclick="undi()">Undi</button>
+    <button id="button" onclick="tulis()">tulis</button>
+</div>
+
+<div>
+    <ul id = "hahaha" class = "list-group"></ul>
+</div>
+<div class = "non" id = "hol">
+<img id="jom" >   </div> 
+
+<script>
+    let lastr = 0;
+    let akhir = "";
+    let akhir2 = "";
+    const fun = document.getElementById("jom")
+    const gambar = document.getElementById("gambar");
+    const you = document.getElementById("joke");
+    const tou = document.getElementById("hahaha");
+    const hol = document.getElementById("hol");
+    
+    let tulisan = [];
+    let i = 0;
+    let r = 14;
+    let akhirback = "";
+    let backgroundawal = "";
+    let kondisi = true;
+    let fuk = true;
+    
+    function jorje(random, team, logo) {
+    const img = new Image();
+    img.src = logo[random];
+    img.onload = () => {
+        
+            gambar.src = img.src;
+            fun.src = img.src;
+            you.textContent = team[random][0];
+    
+    };
+}
+ function updateTeam(random, team, logo) {
+    const img = new Image();
+    img.src = logo[random];
+    img.onload = () => {
+        requestAnimationFrame(() => {
+            gambar.src = img.src;
+            fun.src = img.src;
+            you.textContent = team[random][0];
+            hol.style.background = team[random][2];
+        });
+    };
+}
+
+
+    function undi() {
+
+       let team = [
+    ["Los Angeles Lakers", 0, "linear-gradient(135deg, #552583, #FDB927)"], 
+    ["Memphis Grizzlies", 1, "linear-gradient(135deg, #5D76A9, #12173F)"], 
+    ["Denver Nuggets", 2, "linear-gradient(135deg, #0E2240, #FEC524)"], 
+    ["Atlanta Hawks", 3, "linear-gradient(135deg, #E03A3E, #000000)"], 
+    ["Brooklyn Nets", 4, "linear-gradient(135deg, #000000, #FFFFFF)"], 
+    ["Miami Heat", 5, "linear-gradient(135deg, #98002E, #F9A01B)"], 
+    ["Milwaukee Bucks", 6, "linear-gradient(135deg, #00471B, #EEE1C6)"], 
+    ["Phoenix Suns", 7, "linear-gradient(135deg, #E56020, #F9A01B)"], 
+    ["Philadelphia 76ers", 8, "linear-gradient(135deg, #006BB6, #ED174C)"], 
+    ["Utah Jazz", 9, "linear-gradient(135deg, #002B5C, #00471B)"], 
+    ["Boston Celtics", 10, "linear-gradient(135deg, #007A33, #BA9653)"], 
+    ["Golden State Warriors", 11, "linear-gradient(135deg, #1D428A, #FFC72C)"], 
+    ["Chicago Bulls", 12, "linear-gradient(135deg, #CE1141, #000000)"], 
+    ["Cleveland Cavaliers", 13, "linear-gradient(135deg, #6F263D, #FFB81C)"], 
+    ["Dallas Mavericks", 14, "linear-gradient(135deg, #00538C, #B8C4CA)"], 
+    ["New Orleans Pelicans", 15, "linear-gradient(135deg, #0C2340, #C8102E)"], 
+    ["Portland Trail Blazers", 16, "linear-gradient(135deg, #E03A3E, #000000)"], 
+    ["Sacramento Kings", 17, "linear-gradient(135deg, #5A2D81, #63727A)"], 
+    ["Toronto Raptors", 18, "linear-gradient(135deg, #CE1141, #000000)"], 
+    ["Washington Wizards", 19, "linear-gradient(135deg, #002B5C, #E31837)"], 
+    ["Indiana Pacers", 20, "linear-gradient(135deg, #002D62, #FDBB30)"], 
+    ["Oklahoma City Thunder", 21, "linear-gradient(135deg, #007AC1, #EF3B24)"], 
+    ["Orlando Magic", 22, "linear-gradient(135deg, #0077C0, #C4CED4)"], 
+    ["Minnesota Timberwolves", 23, "linear-gradient(135deg, #0C2340, #236192)"], 
+    ["New York Knicks", 24, "linear-gradient(135deg, #006BB6, #F58426)"], 
+    ["San Antonio Spurs", 25, "linear-gradient(135deg, #000000, #C4CED4)"], 
+    ["Detroit Pistons", 26, "linear-gradient(135deg, #C8102E, #1D42BA)"], 
+    ["Charlotte Hornets", 27, "linear-gradient(135deg, #1D1160, #00788C)"], 
+    ["Houston Rockets", 28, "linear-gradient(135deg, #CE1141, #000000)"], 
+    ["Los Angeles Clippers", 29, "linear-gradient(135deg, #C8102E, #1D42BA)"]
+];
+        let logo = ["lakers.png", "grizlies.png", "nuggets.png", "hawks.png", "nets.png", "heat.png", "bucks.png", "sun.png", "sixser.png", "jazz.png", "boston.png", "warrior.png", "bulls.png", "cav.png", "mav.png", "pelica.png", "blazers.png", "kings.png", "raptor.png", "wizar.png", "pacer.png", "okc.png", "magic.png", "wolf.png", "knicks.png", "spurs.png", "piston.png", "hornets.png", "roket.png", "clippers.png"];
+        let counter = 0;
+        const durasi = 10000;
+        const interval = 200;
+        const totalputaradalam20detik = Math.floor(durasi / interval);
+        if (fuk == true) {
+        let intervalo = setInterval(() => {
+            const random = Math.floor(Math.random() * team.length);
+            lastr = random;
+            kondisi = true;
+            jorje(random, team, logo);
+    
+            counter++;
+            kondisi = true;
+            fuk=false;
+            
+        
+            if (counter == totalputaradalam20detik) {
+                clearInterval(intervalo);
+               akhir = team[lastr][0];
+               akhir2 = logo[team[lastr][1]];
+               updateTeam(lastr, team, logo);
+                kondisi = false;
+                fuk = true;
+                
+                
+            } 
+
+        }, interval);
+    } }
+
+    function tulis() {
+        function hot() {
+            if (tulisan.length <= 14) {
+                if (i >= 13 && r <= 0) {
+                    return 0;
+                }
+                tulisan.push((r) + ". " + akhir);
+            }
+
+            if (tulisan.length > 0) {
+                let li = document.createElement('li');
+                li.textContent = tulisan[i];
+                tou.appendChild(li);
+                i++;
+                r--;
+                kondisi = true;
+            }
+        }
+        if (kondisi == false) {
+            hot();
+        }
+    }
+</script>
+</body>
+</html>
